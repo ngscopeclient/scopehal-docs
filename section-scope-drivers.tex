@@ -350,6 +350,10 @@ ThunderScope & thunderscope & Use twinlan transport to TS.NET \\
 \thickhline
 \end{tabularx}
 
+\subsection{Breaking Changes}
+
+* ngscopeclient version 0.3 requires TS.NET v0.1.0 or later. Older TS.NET versions are not supported.
+
 \section{Enjoy Digital}
 TODO (\issue{scopehal}{79})
 
@@ -373,7 +377,7 @@ TODO (\issue{scopehal}{26})
 
 Keysight devices support a similar similar SCPI command set across most device families. Many Keysight devices were
 previously sold under the Agilent brand and use the same SCPI command set, so they are supported by the ``agilent"
-driver.
+driver (which is also aliased as ``keysight" and can be used under either name)
 
 Please see the table below for details of current hardware support:
 
