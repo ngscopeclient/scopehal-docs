@@ -2171,6 +2171,52 @@ Converts a voltage waveform acquired across a known resistance into a current wa
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \pagebreak
+\section{DAC8552 SPI-DAC}
+\label{filter:dac8552}
+
+Decodes the DAC-specific control commands from the SPI-stream.
+Besides producing an output-stream, that shows the transmitted control-messages the filter also emulates the DACs
+output behavior, by producing analog waveforms for the two channels.
+This behavior includes buffering the received value until the control-message contains the update-flag for each channel.
+The output voltage is mapped from 0V to 1V.
+
+\begin{figure}[h]
+\centering
+\bigimage{ng-images/filters/graph-dac8552.png}
+\caption{Example filter graph graph showing the DAC8552 decoder}
+\label{filter_graph_dac8552}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\bigimage{ng-images/filters/dac8552.png}
+\caption{Example waveform graph showing a decoded message}
+\label{filter_dac8552}
+\end{figure}
+
+\subsection{Inputs}
+
+\begin{tabularx}{16cm}{llX}
+\thickhline
+\textbf{Signal name} & \textbf{Type} & \textbf{Description} \\
+\thickhline
+data & Protocol & Decoded SPI-Messages \\
+dacA & Float & Normalized output voltage of DAC channel 1  \\
+dacB & Float & Normalized output voltage of DAC channel 2  \\
+\thickhline
+\end{tabularx}
+
+\subsection{Parameters}
+
+This filter takes no parameters.
+
+\subsection{Output Signal}
+
+This filter outputs two analog waveforms containing the DAC channels simulation.
+It also outputs the decoded control messages as a stream.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagebreak
 \section{DCD}
 \label{filter:dcd}
 
