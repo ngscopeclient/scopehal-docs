@@ -5409,7 +5409,7 @@ S-parameters for the other.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \pagebreak
 \section{Scalar Pulse Delay}
-
+\label{filter:scalarpulsedelay}
 Delays a scalar pulse by approximately the specified real time.
 
 This filter is intended for use in control or test applications to trigger a measurement after an experimental setup has
@@ -5420,11 +5420,51 @@ had time to stabilize.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \pagebreak
 \section{Scalar Stairstep}
+\label{filter:scalarstairstep}
 
 Outputs a scalar value which ramps from a starting value to an ending value in a stairstep pattern, with configurable
 step duration and spacing.
 
-(This filter description is a stub and will be expanded in the future)
+The Scalar Stairstep block is intended to facilitate automated sweeps using instruments controllable from ngscopeclient, such as a power supply, electronic load, or signal generator.
+The \hyperref[filter:xysweep]{X-Y Sweep filter} may be used to visualise the results of such a sweep.
+
+Linear (default) and logarithmic ramps are selectable.
+
+A second output "updated" (logical scalar) is provided which emits a rising edge on each step.
+This may be used in combination with the \hyperref[filter:scalarpulsedelay]{Scalar Pulse delay filter} to gate the X-Y Sweep filter to account for the response/settling time of the instrument(s) and DUT.
+
+
+In the Properties dialog, under Actions, "Run", "Single", "Stop" and "Restart" buttons are available to manually control the state from the GUI.
+
+\begin{figure}[h]
+\centering
+\bigimage{ng-images/filters/stairstep.png}
+\caption{Example of logarithmic (left) and linear (right) scalar stairstep blocks, visualised with the Trend filter. Each block's properties are shown underneath the plot.}
+\label{stairstep_example}
+\end{figure}
+
+
+\subsection{Parameters}
+
+\begin{tabularx}{16cm}{llX}
+\thickhline
+\textbf{Parameter name} & \textbf{Type} & \textbf{Description} \\
+\thickhline
+Start & Float & Starting level (inclusive) for the ramp\\
+\thinhline
+End & Float & Ending level (inclusive) for the ramp\\
+\thinhline
+Logarithmic & Bool & If checked, steps are distributed logarithmically between start and end.\\
+\thinhline
+Step count & Integer & The number of steps (exclusive of the start value) between the start and end.\\
+\thinhline
+Step interval & Float & The time between steps (subject to application performance for short intervals)\\
+\thinhline
+Stop at End & Bool & If checked, the ramp will stop when the output reaches the end value. Otherwise, it will wrap around to the start and loop indefinitely.\\
+\thinhline
+Unit & Enum & Units to apply to the output data\\
+\thickhline
+\end{tabularx}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \pagebreak
@@ -6051,6 +6091,7 @@ are added.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \pagebreak
 \section{X-Y Sweep}
+\label{filter:xysweep}
 
 This filter converts a sweeping X scalar value and a corresponding Y scalar value into a waveform plotting X against Y.
 
