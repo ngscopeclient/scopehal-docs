@@ -22,3 +22,26 @@ SSG5000X & siglent\_ssg & lan & Only tested via lan transport, but USBTMC and se
 This driver was developed on a SSG5060X-V and should support the other models in the SSG5000X family (SSG5040X,
 SSG5060X, and SSG5040X-V). It is unknown whether it will function at all with the SSG3000X or 5000A families in its
 current state; additional development will likely be needed for full support.
+
+
+\section{LibreVNA}
+
+\begin{tabularx}{16cm}{lllX}
+\thickhline
+\textbf{Device Family} & \textbf{Driver} & \textbf{Transport} & \textbf{Notes} \\
+\thickhline
+LibreVNA & librevna\_siggen & lan & Tested with LibreVNA GUI v1.6.5. Default port: 19542\\
+\thickhline
+\end{tabularx}
+
+\subsection{librevna\_siggen}
+
+This driver interacts with the SCPI server of the LibreVNA desktop application to control the LibreVNA in the signal generator mode. (VNA and Spectrum Analyser modes are not currently supported.)
+
+The LibreVNA desktop application must be open and connected to the instrument, and the SCPI server must be enabled in the preferences. Currently, the driver does not handle establishing a connection to the instrument, this must be done through the LibreVNA GUI.
+
+The LibreVNA has two measurement ports to which the internal signal generator can be routed. Due to this, each port is mutually exclusive (i.e. only port 1 or 2 may be enabled at any time)
+
+The output frequency and power level are controllable from ngscopeclient. The frequency can be controlled via a port on the filter graph, as well as through the Signal Generator GUI.
+
+As the instrument is not designed as a signal generator, it only supports frequency and level control. More sophisticated features (e.g. modulation) are not supported.
